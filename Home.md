@@ -1,6 +1,6 @@
 ## 与合约交互相关
 
-### [触发方法](https://github.com/ephemeral98/initDapp/wiki/%E8%A7%A6%E5%8F%91%E5%90%88%E7%BA%A6%E6%96%B9%E6%B3%95)
+### [触发方法](/useAction.md)
 
 - useAction
 
@@ -11,7 +11,7 @@
   1. bpRead
   2. bpWrite
 
-### [构建合约对象方法](https://github.com/ephemeral98/initDapp/wiki/%E5%85%B3%E4%BA%8E%E8%AE%A1%E7%AE%97)
+### [构建合约对象方法](/actions.md)
 
 即：@/contractsApi/useXXX.ts 文件
 
@@ -19,21 +19,21 @@
 
 即：@/utils/bpDirective.ts 文件
 
-## [关于计算](https://github.com/ephemeral98/initDapp/wiki/%E5%85%B3%E4%BA%8E%E8%AE%A1%E7%AE%97)
+## [关于计算](/bpMath.md)
 
 > 二次封装 math.js 库，解决 js 精度丢失问题
 
-## [路由工具](https://github.com/ephemeral98/initDapp/wiki/%E8%B7%AF%E7%94%B1)
+## [路由工具](/router.md)
 
 在一些特别情况下使用 vue-router
 
-## [全局状态管理](https://github.com/ephemeral98/initDapp/wiki/%E5%85%B1%E4%BA%AB%E5%85%A8%E5%B1%80%E6%95%B0%E6%8D%AE)
+## [全局状态管理](/store.md)
 
 使用 pinia 创建的全局状态管理
 
-## [常用 hooks](/hooks)
+## [常用 hooks](/hooks.md)
 
-## [全局组件](https://github.com/ephemeral98/initDapp/wiki/%E5%90%88%E7%BA%A6%E4%BA%A4%E4%BA%92%E7%9A%84-hook)
+## [全局组件](/commonCps.md)
 
 - bp-button
 
@@ -41,7 +41,7 @@
 
 - GlobalLoading
 
-## [一些报错总结](https://github.com/ephemeral98/initDapp/wiki/%E6%8A%A5%E9%94%99%E6%80%BB%E7%BB%93)
+## [一些报错总结](/error.md)
 
 ---
 
