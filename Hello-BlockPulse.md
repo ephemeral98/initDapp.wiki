@@ -1,5 +1,3 @@
-# Hello BlockPulse
-
 ## 与合约交互相关
 
 ### [触发方法](https://github.com/ephemeral98/initDapp/wiki/%E8%A7%A6%E5%8F%91%E5%90%88%E7%BA%A6%E6%96%B9%E6%B3%95)
@@ -43,7 +41,7 @@
 
 - GlobalLoading
 
-## [一些报错总结](/error)
+## [一些报错总结](https://github.com/ephemeral98/initDapp/wiki/%E6%8A%A5%E9%94%99%E6%80%BB%E7%BB%93)
 
 ---
 
