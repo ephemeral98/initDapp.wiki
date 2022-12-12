@@ -13,7 +13,7 @@
   1. bpRead
   2. bpWrite
 
-### [构建合约对象方法](/contract)
+### [构建合约对象方法](https://github.com/ephemeral98/initDapp/wiki/%E5%85%B3%E4%BA%8E%E8%AE%A1%E7%AE%97)
 
 即：@/contractsApi/useXXX.ts 文件
 
