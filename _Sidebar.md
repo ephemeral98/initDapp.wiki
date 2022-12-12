@@ -7,3 +7,5 @@
 [hook](https://github.com/ephemeral98/initDapp/wiki/%E5%90%88%E7%BA%A6%E4%BA%A4%E4%BA%92%E7%9A%84-hook)
 
 [router](https://github.com/ephemeral98/initDapp/wiki/%E8%B7%AF%E7%94%B1)
+
+[appStore](https://github.com/ephemeral98/initDapp/wiki/%E5%85%B1%E4%BA%AB%E5%85%A8%E5%B1%80%E6%95%B0%E6%8D%AE)
