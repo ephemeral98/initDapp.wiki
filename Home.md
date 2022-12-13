@@ -1,6 +1,6 @@
 ## 与合约交互相关
 
-### [触发方法](/useAction.md)
+### [触发方法](/useAction)
 
 - useAction
 

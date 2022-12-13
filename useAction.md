@@ -53,7 +53,7 @@ dataEx 工具包描述：
 useRead 一般是一旦写了就自动跑一遍，如果不想立即自动跑一遍的话，可以配置：
 
 ```js
-const [data, dataEx] useRead(async () => {}, {immediate: false});
+const [data, dataEx] = useRead(async () => {}, {immediate: false});
 
 setTimeout(() => {
    // 指定时期才手动执行:
@@ -73,7 +73,7 @@ const doWrite = useWrite(async () => {
 一般使用栗子：
 
 ```ts
-const { balanceData, balanceDataEx } = await useRead(async () => {
+const { balanceData, balanceDataEx } = useRead(async () => {
   return await emetObj.getBalance(); // 记得return出去给 balanceData
 });
 ```
