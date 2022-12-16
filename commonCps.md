@@ -51,6 +51,24 @@ const nftList = reactive([
     </swiper-slide>
   </bp-swiper>
 ```
+使用 pagination:
+```
+const swiperOptions = reactive({
+  pagination: {
+    el: '.swiper-pagination',
+    clickable: true, // 开启分页器
+  },
+});
+
+
+<bp-swiper>
+    <swiper-slide v-for="(nft, inx) in nftList" :key="inx">
+      <div class="item-container"> {{ nft.id }} </div>
+    </swiper-slide>
+</bp-swiper>
+
+<div class="swiper-pagination"></div>
+```
 
 3D空间感轮播效果：
 
