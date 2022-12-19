@@ -1,24 +1,36 @@
 ## 运行模式
 
-为了方便打包到子路径，
-可以在`package.json`中`script`配置:
+#### 开发环境
 
 ```
-"scripts": {
-    "testnet": "vue-tsc --noEmit && vite build --mode 自定义路径",
-  },
+// 使用测试链
+yarn dev
+// 使用主链
+yarn dev:main
 ```
 
-然后使用:
+#### 线上打包环境
+
+1. 打包到根路径
 
 ```
-yarn testnet
+// 使用测试链
+yarn build:test
+// 使用主链
+yarn build:main
 ```
 
-最后放在该服务器的子路径`自定义路径`，即可，比如：
+2. 打包到子路径
 
 ```
-http: http://8.218.149.666/initDapp/#/
+// 使用测试链
+yarn build:childTest
+// 使用主链
+yarn build:childMain
+
+// 然后放到直接子路径 名字为: childTest(childMain) 即可。
+// 想换子路径名字，请全局修改 childTest(childMain)
+// 最后访问 http: http://x.xxx.xxx.xxx/initDapp/#/
 ```
 
 ---
