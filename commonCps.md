@@ -61,13 +61,15 @@ const swiperOptions = reactive({
 });
 
 
-<bp-swiper>
+<bp-swiper :option="swiperOptions">
     <swiper-slide v-for="(nft, inx) in nftList" :key="inx">
       <div class="item-container"> {{ nft.id }} </div>
     </swiper-slide>
 </bp-swiper>
 
+<!-- className为这个即可 -->
 <div class="swiper-pagination"></div>
+
 ```
 
 3D空间感轮播效果：
