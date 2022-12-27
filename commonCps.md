@@ -68,7 +68,8 @@ const swiperOptions = reactive({
 </bp-swiper>
 
 <!-- className为这个即可 -->
-<div class="swiper-pagination"></div>
+<div class="swiper-pagination mt-0.2rem !bottom-0 !relative"></div>
+
 
 ```
 
