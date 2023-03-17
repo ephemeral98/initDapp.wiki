@@ -92,6 +92,37 @@ yarn build:childMain
 
 ---
 
+## [关于多语言](/ephemeral98/initDapp/wiki/)
+
+### $f
+使用$f包裹的字符串，执行命令脚本，最终会编译成：
+```
+$f('首页')  --->  components.1
+```
+
+### $p
+使用$p包裹的的字符串，执行命令，最终会编译成：
+```
+$p('首页') --->  $t('components.1')
+```
+
+对应的文案会根据你 输入的保存的文件名字，保存到相应的名字json文件
+
+### 执行脚本命令
+```shell
+# 如果是yarn 
+yarn trans
+
+# 如果是npm
+npm run trans
+```
+
+弹出输入框后则输入```en```则表示生成 ```en.json```
+
+然后分别拿着对应的json文件去翻译就可，这里就暂时不帮你翻译了。
+
+---
+
 ## [一些报错总结](/ephemeral98/initDapp/wiki/error)
 
 ---

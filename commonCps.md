@@ -82,7 +82,7 @@ slidesPerView: 3, //设置slider容器能够同时显示的slides数量(carousel
 
 ```scss
   // swiper 穿透
-  :deep(.swiper-container) {
+  :deep(.swiper) {
     position: relative;
     @include -width-a(650);
     margin: 0.8rem auto;
