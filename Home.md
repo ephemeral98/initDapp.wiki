@@ -111,15 +111,29 @@ $p('首页') --->  $t('components.1')
 ### 执行脚本命令
 ```shell
 # 如果是yarn 
-yarn trans
+yarn rep
 
 # 如果是npm
-npm run trans
+npm run rep
 ```
 
 弹出输入框后则输入```en```则表示生成 ```en.json```
 
-然后分别拿着对应的json文件去翻译就可，这里就暂时不帮你翻译了。
+然后分别拿着对应的json文件去翻译就可。
+
+如果想转成excel文档：
+
+```shell
+yarn excel
+```
+
+则生成一个excel表格，拿去翻译即可，在第二列输入对应译文，然后再执行
+
+```shell
+yarn json
+```
+
+则转回对应的json。
 
 ---
 

@@ -48,7 +48,7 @@ dataEx 工具包描述：
 | status | boolean | 请求结果状态 |
 | message | string | 请求结果消息，如果成功，则为 '' |
 | refresh | Function | 重新请求数据 |
-| doCore | Function | 手动请求方法 |
+| cancel | Function | 取消请求 |
 
 useRead 一般是一旦写了就自动跑一遍，如果不想立即自动跑一遍的话，可以配置：
 
@@ -57,7 +57,7 @@ const [data, dataEx] = useRead(async () => {}, {immediate: false});
 
 setTimeout(() => {
    // 指定时期才手动执行:
-   dataEx.doCore();
+   dataEx.refresh();
 }, 3000)
 ```
 
@@ -101,46 +101,47 @@ const [handleDecimal, loadDecimal] = useWrite(async () => {
 <bp-button v-loading="loadDecimal" @click="handleDecimal" />
 ```
 
-### useAjax
+## useAjax
 
 #### 主要作用：
 
-在适当时期执行 callback，
+请求封装为hook
 
-依赖钱包的时候，可控制在登录后，再执行 callback 发送 http
+包含请求方法：get、post、patch、put、delete，对应名字 useGet、useXxx...
 
-| 参数     | 默认值    | 类型     | 描述             |
-| -------- | --------- | -------- | ---------------- |
-| callback | undefined | Function | 发送 ajax 的壳子 |
-| extra    | undefined | Object   | 额外配置项       |
-
-额外配置描述:
-| 参数 | 类型 | 默认值 | 描述 |
-| ------ | ------ | ------ | ----- |
-| default | any | undefined | 返回数据的默认值 |
-| watcher | boolean | undefined | 是否依赖钱包地址 |
-
-返回值描述：
-| | 类型 | 描述 |
-| ---- | ---- | ---- |
-| data | Ref | callback 返回的值 |
-| dataEx | Object | 工具包 |
-
-dataEx 工具包描述：
-| 名字 | 类型 | 描述 |
-| ------ | ------ | ----- |
-| loading | boolean | 数据的加载状态 |
-| refresh | Function | 重新请求数据 |
-
-栗子：
-
-```js
-const [data, dataEx] = useAjax(
-  async () => {
-    return await $GET('http://www.qingqiu.com'); // data
+```jsx
+const [data, dataEx] = useGet('/api/whoAmI', {
+  // 请求参数，如果需要响应式，则可利用 const myParams = reactive({aaa: 123});
+  params: myParams,
+  before(axios) {
+      // 这里是请求之前做些事情，
+      // 你可以在这里单独设置axios请求头
+      // return 的值，就是 params(请求参数)，如果 不return，则取上面 myParams 作为请求参数
   },
-  { watcher: true, default: 0 }
-);
+  after(resp) {
+     // 这里是请求之后做些事情，
+	// 这里可以拿到响应体结果（axios拦截器过滤的结果）
+     // return 的值，就是 data 的值
+  },
+    
+  // true表示当请求进行中的时候(loading)，可以继续请求，即loading只是做个样子, 默认否
+  // 当noLoadBlock是true的时候，下一次请求则会强行取消上一次请求
+  noLoadBlock: true, 
+  // 是否立即执行，默认否
+  immediate: true,
+  // 是否依赖钱包，当true的时候，需要成功连接钱包后才会执行，默认否
+  wallet: true,
+  // 默认值, 即请求之前，data的站位值
+  default: '默认值',
+});
+
+function cancel() {
+    dataEx.cancel(); // 表示取消当前请求
+    dataEx.refresh(); // 表示重新请求
+}
+
+// dataEx.loading 表示请求中
+<div v-loading="dataEx.loading"> {{ data }} </div>
 ```
 
 ---
