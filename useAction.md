@@ -53,12 +53,12 @@ dataEx 工具包描述：
 useRead 一般是一旦写了就自动跑一遍，如果不想立即自动跑一遍的话，可以配置：
 
 ```js
-const [data, dataEx] = useRead(async () => {}, {immediate: false});
+const [data, dataEx] = useRead(async () => {}, { immediate: false });
 
 setTimeout(() => {
-   // 指定时期才手动执行:
-   dataEx.refresh();
-}, 3000)
+  // 指定时期才手动执行:
+  dataEx.refresh();
+}, 3000);
 ```
 
 一般 write 请求后，需要重新刷新 read 的数据，可以借助 refresh
@@ -105,7 +105,7 @@ const [handleDecimal, loadDecimal] = useWrite(async () => {
 
 #### 主要作用：
 
-请求封装为hook
+请求封装为 hook
 
 包含请求方法：get、post、patch、put、delete，对应名字 useGet、useXxx...
 
@@ -114,19 +114,19 @@ const [data, dataEx] = useGet('/api/whoAmI', {
   // 请求参数，如果需要响应式，则可利用 const myParams = reactive({aaa: 123});
   params: myParams,
   before(axios) {
-      // 这里是请求之前做些事情，
-      // 你可以在这里单独设置axios请求头
-      // return 的值，就是 params(请求参数)，如果 不return，则取上面 myParams 作为请求参数
+    // 这里是请求之前做些事情，
+    // 你可以在这里单独设置axios请求头
+    // return 的值，就是 params(请求参数)，如果 不return，则取上面 myParams 作为请求参数
   },
   after(resp) {
-     // 这里是请求之后做些事情，
-	// 这里可以拿到响应体结果（axios拦截器过滤的结果）
-     // return 的值，就是 data 的值
+    // 这里是请求之后做些事情，
+    // 这里可以拿到响应体结果（axios拦截器过滤的结果）
+    // return 的值，就是 data 的值
   },
-    
+
   // true表示当请求进行中的时候(loading)，可以继续请求，即loading只是做个样子, 默认否
   // 当noLoadBlock是true的时候，下一次请求则会强行取消上一次请求
-  noLoadBlock: true, 
+  noLoadBlock: true,
   // 是否立即执行，默认否
   immediate: true,
   // 是否依赖钱包，当true的时候，需要成功连接钱包后才会执行，默认否
@@ -136,14 +136,41 @@ const [data, dataEx] = useGet('/api/whoAmI', {
 });
 
 function cancel() {
-    dataEx.cancel(); // 表示取消当前请求
-    dataEx.refresh(); // 表示重新请求
+  dataEx.cancel(); // 表示取消当前请求
+  dataEx.refresh(); // 表示重新请求
 }
 
 // dataEx.loading 表示请求中
-<div v-loading="dataEx.loading"> {{ data }} </div>
+<div v-loading="dataEx.loading"> {{ data }} </div>;
 ```
 
+#### 一些注意事项：
+
+1. 如果想用钱包地址作为 url 的一部分，或者是url一部分，是一个异步数据，可以借用`computed`转成`ref`再入参，并添加钱包依赖项
+```ts
+const url = computed(() => `/api/userInfo/${appStore.defaultAccount}`);
+const [fetchUserInfo, fetchUserInfoEx] = useGet(url, {
+    params: {},
+    after(resp) {return resp.data;},
+    wallet: true,
+    immediate: false,
+    default: {},
+  });
+```
+
+2. 如果参数是异步数据，也可以借助computed，将整个params变成`ref`，再入参，注意是整个`params`，而不是仅仅把 `params` 的一部分变成 `ref`
+
+```ts
+const params = computed(() => ({ address: appStore.defaultAccount }));
+const [signNewReferReward, signNewReferRewardEx] = usePost('/api/signNewReferReward', {
+  params,
+  after(resp) {
+    return resp.data;
+  },
+  wallet: true,
+  immediate: true,
+});
+```
 ---
 
 ## bpAction
