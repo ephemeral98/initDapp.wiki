@@ -6,7 +6,7 @@
 0.1 + 0.2 === 0.3; // false
 ```
 
-所以，凡是与计算有关的，统一使用```@/utils/bpMath.ts```
+所以，凡是与计算有关的，可使用```bpMath```
 
 ## 加减乘除
 
@@ -135,3 +135,11 @@ const num = bpFloor(bigNum, 3);
 ```js
 const num = bpFloor(bigNum, 3, true);
 ```
+
+## bpEmpty
+
+判断一个数据是否为空，返回 true 则为空
+
+1. 可以判断vue的ref
+
+2. 如果是对象，所有value为空，则这个数据也为空
