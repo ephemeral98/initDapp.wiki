@@ -54,7 +54,7 @@ yarn build:childMain
 
 ---
 
-## 常用指令
+## [常用指令](/ephemeral98/initDapp/wiki/bpDirective)
 
 即：@/utils/bpDirective.ts 文件
 

@@ -98,7 +98,7 @@ const [handleDecimal, loadDecimal] = useWrite(async () => {
    result && dataEx.refresh();
 });
 
-<bp-button v-loading="loadDecimal" @click="handleDecimal" />
+<bp-button v-load="loadDecimal" @click="handleDecimal" />
 ```
 
 ## useAjax
@@ -141,7 +141,7 @@ function cancel() {
 }
 
 // dataEx.loading 表示请求中
-<div v-loading="dataEx.loading"> {{ data }} </div>;
+<div v-load="dataEx.loading"> {{ data }} </div>;
 ```
 
 #### 一些注意事项：
