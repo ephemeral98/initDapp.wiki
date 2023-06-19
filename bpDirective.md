@@ -71,6 +71,13 @@
 <button v-disable="[{message: '不能点击1', value: isDisable1}, {message: '不能点击2', value: isDisable2}]" /> // 支持多个条件
 
 ```
+
+可以添加修饰符`.dark`，使得按钮变成灰色
+```vue
+<button v-disable.dark="{message: '不能点击', value: isDisable}" /> // 置灰时候点击弹出消息
+```
+
+
 注意不要传入一个proxy对象，只能是plain-object
 
 
